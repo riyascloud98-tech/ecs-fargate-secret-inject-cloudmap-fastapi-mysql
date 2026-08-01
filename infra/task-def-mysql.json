@@ -1,0 +1,39 @@
+{
+  "family": "demo-mysql",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::590183900382:role/demo-ecs-task-execution-role",
+  "containerDefinitions": [
+    {
+      "name": "mysql",
+      "image": "590183900382.dkr.ecr.ap-south-1.amazonaws.com/mysql-app:latest",
+      "essential": true,
+      "portMappings": [{ "containerPort": 3306, "protocol": "tcp" }],
+      "environment": [
+        { "name": "MYSQL_DATABASE", "value": "demo" },
+        { "name": "MYSQL_USER", "value": "demo" }
+      ],
+      "secrets": [
+        {
+          "name": "MYSQL_ROOT_PASSWORD",
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:590183900382:secret:demo/db-credentials:MYSQL_ROOT_PASSWORD::"
+        },
+        {
+          "name": "MYSQL_PASSWORD",
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:590183900382:secret:demo/db-credentials:DB_PASSWORD::"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/demo-mysql",
+          "awslogs-region": "ap-south-1",
+          "awslogs-stream-prefix": "mysql",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}

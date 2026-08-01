@@ -1,0 +1,100 @@
+{
+  "pipeline": {
+    "name": "demo-app-pipeline",
+    "roleArn": "arn:aws:iam::590183900382:role/demo-codepipeline-role",
+    "artifactStore": {
+      "type": "S3",
+      "location": "demo-app-pipeline-artifacts-590183900382"
+    },
+    "stages": [
+      {
+        "name": "Source",
+        "actions": [
+          {
+            "name": "Source",
+            "actionTypeId": {
+              "category": "Source",
+              "owner": "AWS",
+              "provider": "CodeCommit",
+              "version": "1"
+            },
+            "configuration": {
+              "RepositoryName": "demo-app",
+              "BranchName": "main",
+              "PollForSourceChanges": "false"
+            },
+            "outputArtifacts": [{ "name": "SourceOutput" }]
+          }
+        ]
+      },
+      {
+        "name": "Build",
+        "actions": [
+          {
+            "name": "BuildFastapi",
+            "actionTypeId": {
+              "category": "Build",
+              "owner": "AWS",
+              "provider": "CodeBuild",
+              "version": "1"
+            },
+            "configuration": { "ProjectName": "demo-fastapi-build" },
+            "inputArtifacts": [{ "name": "SourceOutput" }],
+            "outputArtifacts": [{ "name": "FastapiBuildOutput" }],
+            "runOrder": 1
+          },
+          {
+            "name": "BuildMysql",
+            "actionTypeId": {
+              "category": "Build",
+              "owner": "AWS",
+              "provider": "CodeBuild",
+              "version": "1"
+            },
+            "configuration": { "ProjectName": "demo-mysql-build" },
+            "inputArtifacts": [{ "name": "SourceOutput" }],
+            "outputArtifacts": [{ "name": "MysqlBuildOutput" }],
+            "runOrder": 1
+          }
+        ]
+      },
+      {
+        "name": "Deploy",
+        "actions": [
+          {
+            "name": "DeployFastapi",
+            "actionTypeId": {
+              "category": "Deploy",
+              "owner": "AWS",
+              "provider": "ECS",
+              "version": "1"
+            },
+            "configuration": {
+              "ClusterName": "demo-cluster",
+              "ServiceName": "fastapi-service",
+              "FileName": "imagedefinitions.json"
+            },
+            "inputArtifacts": [{ "name": "FastapiBuildOutput" }],
+            "runOrder": 1
+          },
+          {
+            "name": "DeployMysql",
+            "actionTypeId": {
+              "category": "Deploy",
+              "owner": "AWS",
+              "provider": "ECS",
+              "version": "1"
+            },
+            "configuration": {
+              "ClusterName": "demo-cluster",
+              "ServiceName": "mysql-service",
+              "FileName": "imagedefinitions.json"
+            },
+            "inputArtifacts": [{ "name": "MysqlBuildOutput" }],
+            "runOrder": 1
+          }
+        ]
+      }
+    ]
+  }
+}

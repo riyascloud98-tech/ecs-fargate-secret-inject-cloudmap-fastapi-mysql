@@ -1,0 +1,49 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "Logs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:ap-south-1:590183900382:log-group:/aws/codebuild/*"
+    },
+    {
+      "Sid": "S3Artifacts",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:GetBucketLocation", "s3:GetBucketAcl"],
+      "Resource": [
+        "arn:aws:s3:::demo-app-pipeline-artifacts-590183900382",
+        "arn:aws:s3:::demo-app-pipeline-artifacts-590183900382/*"
+      ]
+    },
+    {
+      "Sid": "ECRAuth",
+      "Effect": "Allow",
+      "Action": ["ecr:GetAuthorizationToken"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ECRPush",
+      "Effect": "Allow",
+      "Action": [
+        "ecr:BatchCheckLayerAvailability",
+        "ecr:GetDownloadUrlForLayer",
+        "ecr:BatchGetImage",
+        "ecr:PutImage",
+        "ecr:InitiateLayerUpload",
+        "ecr:UploadLayerPart",
+        "ecr:CompleteLayerUpload"
+      ],
+      "Resource": [
+        "arn:aws:ecr:ap-south-1:590183900382:repository/fastapi-app",
+        "arn:aws:ecr:ap-south-1:590183900382:repository/mysql-app"
+      ]
+    },
+    {
+      "Sid": "CodeCommitRead",
+      "Effect": "Allow",
+      "Action": ["codecommit:GitPull"],
+      "Resource": "arn:aws:codecommit:ap-south-1:590183900382:demo-app"
+    }
+  ]
+}

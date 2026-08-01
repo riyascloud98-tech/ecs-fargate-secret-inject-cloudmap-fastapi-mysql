@@ -1,0 +1,19 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $ECR_REGISTRY
+      - IMAGE_TAG=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c1-8)
+  build:
+    commands:
+      - docker build -t $ECR_REGISTRY/mysql-app:$IMAGE_TAG -t $ECR_REGISTRY/mysql-app:latest ./mysql-app
+  post_build:
+    commands:
+      - docker push $ECR_REGISTRY/mysql-app:$IMAGE_TAG
+      - docker push $ECR_REGISTRY/mysql-app:latest
+      - printf '[{"name":"mysql","imageUri":"%s"}]' $ECR_REGISTRY/mysql-app:$IMAGE_TAG > imagedefinitions.json
+
+artifacts:
+  files:
+    - imagedefinitions.json

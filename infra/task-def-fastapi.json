@@ -1,0 +1,54 @@
+{
+  "family": "demo-fastapi",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::590183900382:role/demo-ecs-task-execution-role",
+  "containerDefinitions": [
+    {
+      "name": "fastapi",
+      "image": "590183900382.dkr.ecr.ap-south-1.amazonaws.com/fastapi-app:latest",
+      "essential": true,
+      "portMappings": [{ "containerPort": 8000, "protocol": "tcp" }],
+      "environment": [
+        { "name": "APP_ENV", "value": "aws" }
+      ],
+      "secrets": [
+        {
+          "name": "DB_USER",
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:590183900382:secret:demo/db-credentials:DB_USER::"
+        },
+        {
+          "name": "DB_PASSWORD",
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:590183900382:secret:demo/db-credentials:DB_PASSWORD::"
+        },
+        {
+          "name": "DB_NAME",
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:590183900382:secret:demo/db-credentials:DB_NAME::"
+        },
+        {
+          "name": "DB_HOST",
+          "valueFrom": "arn:aws:ssm:ap-south-1:590183900382:parameter/demo/DB_HOST"
+        },
+        {
+          "name": "DB_PORT",
+          "valueFrom": "arn:aws:ssm:ap-south-1:590183900382:parameter/demo/DB_PORT"
+        },
+        {
+          "name": "APP_NAME",
+          "valueFrom": "arn:aws:ssm:ap-south-1:590183900382:parameter/demo/APP_NAME"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/demo-fastapi",
+          "awslogs-region": "ap-south-1",
+          "awslogs-stream-prefix": "fastapi",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}

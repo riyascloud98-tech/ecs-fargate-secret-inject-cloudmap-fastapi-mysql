@@ -1,0 +1,22 @@
+services:
+  mysql:
+    build: ./mysql-app
+    container_name: demo-mysql
+    env_file: ./mysql-app/.env
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-root_local_password}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  fastapi:
+    build: ./fastapi-app
+    container_name: demo-fastapi
+    env_file: ./fastapi-app/.env
+    ports:
+      - "8000:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
