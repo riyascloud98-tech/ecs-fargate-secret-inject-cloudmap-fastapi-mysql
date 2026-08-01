@@ -1,8 +1,7 @@
-.env
-**/.env
-__pycache__/
-*.pyc
-.DS_Store
-*.zip
-infra/*.out.json
-.claude/
+# .env
+# **/.env
+# __pycache__/
+# *.pyc
+# .DS_Store
+# *.zip
+# infra/*.out.json

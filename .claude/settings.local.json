@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(update-config)",
+      "Skill(update-config:*)",
+      "Bash(docker compose *)",
+      "Bash(curl -s http://localhost:8000/health)",
+      "Bash(curl -s http://localhost:8000/config-check)",
+      "Bash(curl -s http://localhost:8000/db-check)",
+      "Bash(curl -s http://localhost:8000/items)",
+      "Bash(curl -s -X POST http://localhost:8000/items -H \"Content-Type: application/json\" -d '{\"name\":\"Test Item\",\"description\":\"created via curl\",\"price\":42.50}')",
+      "Bash(docker push *)"
+    ]
+  }
+}
