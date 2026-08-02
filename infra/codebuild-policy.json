@@ -5,15 +5,15 @@
       "Sid": "Logs",
       "Effect": "Allow",
       "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
-      "Resource": "arn:aws:logs:ap-south-1:590183900382:log-group:/aws/codebuild/*"
+      "Resource": "arn:aws:logs:AWS_REGION:AWS_ACCOUNT_ID:log-group:/aws/codebuild/*"
     },
     {
       "Sid": "S3Artifacts",
       "Effect": "Allow",
       "Action": ["s3:GetObject", "s3:PutObject", "s3:GetBucketLocation", "s3:GetBucketAcl"],
       "Resource": [
-        "arn:aws:s3:::demo-app-pipeline-artifacts-590183900382",
-        "arn:aws:s3:::demo-app-pipeline-artifacts-590183900382/*"
+        "arn:aws:s3:::demo-app-pipeline-artifacts-AWS_ACCOUNT_ID",
+        "arn:aws:s3:::demo-app-pipeline-artifacts-AWS_ACCOUNT_ID/*"
       ]
     },
     {
@@ -35,15 +35,15 @@
         "ecr:CompleteLayerUpload"
       ],
       "Resource": [
-        "arn:aws:ecr:ap-south-1:590183900382:repository/fastapi-app",
-        "arn:aws:ecr:ap-south-1:590183900382:repository/mysql-app"
+        "arn:aws:ecr:AWS_REGION:AWS_ACCOUNT_ID:repository/fastapi-app",
+        "arn:aws:ecr:AWS_REGION:AWS_ACCOUNT_ID:repository/mysql-app"
       ]
     },
     {
       "Sid": "CodeCommitRead",
       "Effect": "Allow",
       "Action": ["codecommit:GitPull"],
-      "Resource": "arn:aws:codecommit:ap-south-1:590183900382:demo-app"
+      "Resource": "arn:aws:codecommit:AWS_REGION:AWS_ACCOUNT_ID:demo-app"
     }
   ]
 }

@@ -4,11 +4,11 @@
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "256",
   "memory": "512",
-  "executionRoleArn": "arn:aws:iam::590183900382:role/demo-ecs-task-execution-role",
+  "executionRoleArn": "arn:aws:iam::AWS_ACCOUNT_ID:role/demo-ecs-task-execution-role",
   "containerDefinitions": [
     {
       "name": "mysql",
-      "image": "590183900382.dkr.ecr.ap-south-1.amazonaws.com/mysql-app:latest",
+      "image": "AWS_ACCOUNT_ID.dkr.ecr.AWS_REGION.amazonaws.com/mysql-app:latest",
       "essential": true,
       "portMappings": [{ "containerPort": 3306, "protocol": "tcp" }],
       "environment": [
@@ -18,18 +18,18 @@
       "secrets": [
         {
           "name": "MYSQL_ROOT_PASSWORD",
-          "valueFrom": "arn:aws:secretsmanager:ap-south-1:590183900382:secret:demo/db-credentials:MYSQL_ROOT_PASSWORD::"
+          "valueFrom": "arn:aws:secretsmanager:AWS_REGION:AWS_ACCOUNT_ID:secret:demo/db-credentials:MYSQL_ROOT_PASSWORD::"
         },
         {
           "name": "MYSQL_PASSWORD",
-          "valueFrom": "arn:aws:secretsmanager:ap-south-1:590183900382:secret:demo/db-credentials:DB_PASSWORD::"
+          "valueFrom": "arn:aws:secretsmanager:AWS_REGION:AWS_ACCOUNT_ID:secret:demo/db-credentials:DB_PASSWORD::"
         }
       ],
       "logConfiguration": {
         "logDriver": "awslogs",
         "options": {
           "awslogs-group": "/ecs/demo-mysql",
-          "awslogs-region": "ap-south-1",
+          "awslogs-region": "AWS_REGION",
           "awslogs-stream-prefix": "mysql",
           "awslogs-create-group": "true"
         }

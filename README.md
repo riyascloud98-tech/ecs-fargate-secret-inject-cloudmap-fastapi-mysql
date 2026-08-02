@@ -448,14 +448,16 @@ aws logs create-log-group --log-group-name "/ecs/demo-mysql" --region $AWS_REGIO
 
 A task definition is the blueprint for a container: which image, how much
 CPU/memory, which environment variables and secrets, which log group. The
-two files in `infra/` (`task-def-fastapi.json`, `task-def-mysql.json`) have
-the account ID and region baked in as literal values — generate your own
-copies with your actual account ID substituted in:
+files under `infra/` and `pipeline/` in this repo are **templates** — they
+use the literal placeholder text `AWS_ACCOUNT_ID` and `AWS_REGION` instead
+of a real account number, on purpose, so nobody's AWS account ID ends up
+sitting in git history. Render each template with your real values
+substituted before handing it to the AWS CLI:
 
 ```bash
-sed -e "s/590183900382/$AWS_ACCOUNT_ID/g" -e "s/ap-south-1/$AWS_REGION/g" \
+sed -e "s/AWS_ACCOUNT_ID/$AWS_ACCOUNT_ID/g" -e "s/AWS_REGION/$AWS_REGION/g" \
   infra/task-def-fastapi.json > /tmp/task-def-fastapi.json
-sed -e "s/590183900382/$AWS_ACCOUNT_ID/g" -e "s/ap-south-1/$AWS_REGION/g" \
+sed -e "s/AWS_ACCOUNT_ID/$AWS_ACCOUNT_ID/g" -e "s/AWS_REGION/$AWS_REGION/g" \
   infra/task-def-mysql.json > /tmp/task-def-mysql.json
 
 aws ecs register-task-definition --cli-input-json file:///tmp/task-def-mysql.json --region $AWS_REGION
@@ -721,11 +723,11 @@ CodeBuild container means running Docker-in-Docker.
 
 ### Step 5 — Create the pipeline
 
-`pipeline/codepipeline.json` has the account ID baked in — substitute yours
-the same way as Step 7 in Part 2, then create it:
+`pipeline/codepipeline.json` is a template too — render it the same way as
+Step 7 in Part 2, then create it:
 
 ```bash
-sed "s/590183900382/$AWS_ACCOUNT_ID/g" pipeline/codepipeline.json > /tmp/codepipeline.json
+sed "s/AWS_ACCOUNT_ID/$AWS_ACCOUNT_ID/g" pipeline/codepipeline.json > /tmp/codepipeline.json
 aws codepipeline create-pipeline --cli-input-json file:///tmp/codepipeline.json --region $AWS_REGION
 ```
 

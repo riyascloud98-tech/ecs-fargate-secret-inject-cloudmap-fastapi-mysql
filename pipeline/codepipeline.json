@@ -1,10 +1,10 @@
 {
   "pipeline": {
     "name": "demo-app-pipeline",
-    "roleArn": "arn:aws:iam::590183900382:role/demo-codepipeline-role",
+    "roleArn": "arn:aws:iam::AWS_ACCOUNT_ID:role/demo-codepipeline-role",
     "artifactStore": {
       "type": "S3",
-      "location": "demo-app-pipeline-artifacts-590183900382"
+      "location": "demo-app-pipeline-artifacts-AWS_ACCOUNT_ID"
     },
     "stages": [
       {
